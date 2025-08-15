@@ -1,0 +1,13 @@
+I worked on a Customer Sentiment Analysis project for Flipkart iPhone 15 reviews.
+I started by using requests with BeautifulSoup to scrape reviews, but quickly realized Flipkart loads a lot of content dynamically, so my initial approach didn’t get all the data. This was my first mistake — I assumed static scraping would work.
+To fix it, I moved to Selenium. At first, I hardcoded the ChromeDriver path, which caused errors when running on different systems. I then learned about webdriver-manager, which solved the driver version mismatch problem and made my code more portable.
+Another issue I faced was in my sentiment analysis part — I mistakenly imported blob instead of TextBlob, and my polarity thresholds were a bit inconsistent. I refined that by introducing Average Polarity and setting my own ranges for Extremely Positive, Positive, Neutral, Negative, and Extremely Negative.
+In the scraping loop, I initially didn’t have a stop condition, so the script kept requesting pages even when there were no reviews. I fixed this by checking if a page had no reviews and breaking the loop early.
+For cleaning, I removed unwanted text like “READ MORE” and standardized customer names. I also split the reviews into sentences so that polarity scores would be more accurate. Finally, I saved all the cleaned and analyzed data into an Excel file for easy sharing.
+
+What I learned:
+Dynamic sites usually need Selenium instead of just requests.
+Automating driver installation saves a lot of environment headaches.
+Adding validation and stop conditions makes scraping more efficient.
+Custom sentiment thresholds give better, more human-readable results.
+By the end, I had a fully working pipeline — scraping, cleaning, analyzing, and exporting — that I could run end-to-end without manual fixes.
